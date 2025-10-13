@@ -4,14 +4,16 @@ public class Zoo {
 
     public static final int NUMBER_OF_CAGES = 25;
     private Animal[] animals;
+    private Aquatic[] aquaticAnimals;
     private String name, city;
     private int nbrAnimals;
-
+    private int nbrAquaticAnimals;
     public Zoo() {
     }
 
     public Zoo(String name, String city) {
         animals = new Animal[NUMBER_OF_CAGES];
+        aquaticAnimals = new Aquatic[10];
         this.name = name;
         this.city = city;
     }
@@ -22,64 +24,19 @@ public class Zoo {
         return z2;
     }
 
-    public Animal[] getAnimals() {
-        return animals;
-    }
-
-    public void setAnimals(Animal[] animals) {
-        this.animals = animals;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        if (name.isBlank())
-            System.out.println("The Zoo name cannot be empty");
-        else
-            this.name = name;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public int getNbrAnimals() {
-        return nbrAnimals;
-    }
-
-    public void setNbrAnimals(int nbrAnimals) {
-        this.nbrAnimals = nbrAnimals;
-    }
-
-    void displayZoo() {
-        System.out.println("Name: " + name + ", City: " + city + ", N° Cages: " + NUMBER_OF_CAGES + " N° animals: " + nbrAnimals);
-    }
-
     public boolean addAnimal(Animal animal) {
         if (searchAnimal(animal) != -1)
             return false;
         if (isZooFull())
             return false;
-        animals[nbrAnimals] = animal;
-        nbrAnimals++;
+        animals[nbrAnimals++] = animal;
         return true;
     }
 
-    public boolean removeAnimal(Animal animal) {
-        int indexAnimal = searchAnimal(animal);
-        if (indexAnimal == -1)
+    public boolean addAquaticAnimal(Aquatic aquatic) {
+        if (nbrAquaticAnimals >= aquaticAnimals.length)
             return false;
-        for (int i = indexAnimal; i < nbrAnimals; i++) {
-            animals[i] = animals[i + 1];
-        }
-        animals[nbrAnimals] = null;
-        this.nbrAnimals--;
+        aquaticAnimals[nbrAquaticAnimals++] = aquatic;
         return true;
     }
 
@@ -91,20 +48,51 @@ public class Zoo {
     }
 
     public int searchAnimal(Animal animal) {
-        int index = -1;
         for (int i = 0; i < nbrAnimals; i++) {
-            if (animal.getName() == animals[i].getName())
+            if (animals[i].getName().equals(animal.getName()))
                 return i;
         }
-        return index;
+        return -1;
     }
 
     public boolean isZooFull() {
         return nbrAnimals == NUMBER_OF_CAGES;
     }
 
+    public void makeAquaticAnimalsSwim() {
+        System.out.println("\nSwimming behavior:");
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            aquaticAnimals[i].swim();
+        }
+    }
+
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth = 0;
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                Penguin p = (Penguin) aquaticAnimals[i];
+                if (p.getSwimmingDepth() > maxDepth)
+                    maxDepth = p.getSwimmingDepth();
+            }
+        }
+        return maxDepth;
+    }
+
+    public void displayNumberOfAquaticTypes() {
+        int dolphins = 0, penguins = 0;
+        for (int i = 0; i < nbrAquaticAnimals; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) dolphins++;
+            else if (aquaticAnimals[i] instanceof Penguin) penguins++;
+        }
+        System.out.println("Number of Dolphins: " + dolphins);
+        System.out.println("Number of Penguins: " + penguins);
+    }
+
     @Override
     public String toString() {
-        return "Name: " + name + ", City: " + city + ", N° Cages: " + NUMBER_OF_CAGES + " N° animals: " + nbrAnimals;
+        return "Name: " + name + ", City: " + city +
+                ", N° Cages: " + NUMBER_OF_CAGES +
+                ", N° Animals: " + nbrAnimals +
+                ", N° Aquatic: " + nbrAquaticAnimals;
     }
 }

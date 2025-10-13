@@ -1,23 +1,36 @@
 package tn.esprit.gestionzoo.entities;
 
-public class Aquatic extends Animal {  // extends = héritage
-    protected String habitat; // environnement (ex: mer, océan, bassin)
+public abstract class Aquatic extends Animal {
+    protected String habitat;
 
-    // Constructeur par défaut
     public Aquatic() {}
 
-    // Constructeur paramétré
     public Aquatic(String family, String name, int age, boolean isMammal, String habitat) {
-        super(family, name, age, isMammal); // Appelle le constructeur de Animal
+        super(family, name, age, isMammal);
         this.habitat = habitat;
+    }
+
+    public String getHabitat() {
+        return habitat;
+    }
+
+    public void setHabitat(String habitat) {
+        this.habitat = habitat;
+    }
+
+    public abstract void swim();
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Aquatic)) return false;
+        Aquatic other = (Aquatic) obj;
+        return this.getName().equals(other.getName()) &&
+                this.habitat.equals(other.habitat);
     }
 
     @Override
     public String toString() {
         return super.toString() + ", habitat='" + habitat + '\'';
-    }
-
-    public void swim() {
-        System.out.println("This aquatic animal is swimming.");
     }
 }

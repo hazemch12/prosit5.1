@@ -6,35 +6,23 @@ public class ZooManagement {
 
     public static void main(String[] args) {
 
-        // Création du Zoo
         Zoo myZoo = new Zoo("Wildlife Park", "Ariana");
 
-        // Animaux génériques
-        Animal lion = new Animal("Cats", "Simba", 8, true);
-        Animal dog = new Animal("Canine", "Snoopy", 2, true);
+        Dolphin d1 = new Dolphin("Delphinidae", "Flipper", 5, true, "Ocean", 25.6f);
+        Dolphin d2 = new Dolphin("Delphinidae", "Dolly", 3, true, "Sea", 18.3f);
+        Penguin p1 = new Penguin("Spheniscidae", "Pingo", 4, false, "Bassin", 12.5f);
+        Penguin p2 = new Penguin("Spheniscidae", "Tux", 6, false, "Antarctica", 20.0f);
 
-        // Animaux terrestres et aquatiques
-        Aquatic fish = new Aquatic("Fish", "Nemo", 1, false, "Sea");
-        Terrestrial cat = new Terrestrial("Feline", "Kitty", 4, true, 4);
+        myZoo.addAquaticAnimal(d1);
+        myZoo.addAquaticAnimal(d2);
+        myZoo.addAquaticAnimal(p1);
+        myZoo.addAquaticAnimal(p2);
 
-        // Sous-classes d’Aquatic
-        Dolphin flipper = new Dolphin("Cetacean", "Flipper", 10, true, "Ocean", 25.5f);
-        Penguin pingu = new Penguin("Bird", "Pingu", 3, false, "Antarctica", 10.0f);
+        myZoo.makeAquaticAnimalsSwim();
 
-        // Ajout d’animaux au zoo
-        myZoo.addAnimal(lion);
-        myZoo.addAnimal(dog);
-        myZoo.addAnimal(fish);
-        myZoo.addAnimal(cat);
-        myZoo.addAnimal(flipper);
-        myZoo.addAnimal(pingu);
+        System.out.println("\nMax Penguin Swimming Depth: " + myZoo.maxPenguinSwimmingDepth() + " meters");
 
-        // Affichage des animaux
-        myZoo.displayAnimals();
 
-        // Test de la méthode swim()
-        fish.swim();
-        flipper.swim();
-        pingu.swim();
+        myZoo.displayNumberOfAquaticTypes();
     }
 }
